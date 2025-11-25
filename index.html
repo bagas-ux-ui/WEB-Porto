@@ -510,13 +510,14 @@ document.getElementById("contactForm").addEventListener("submit", function(e){
     message: document.getElementById("message").value
   };
 
-  fetch("https://script.google.com/macros/s/AKfycbzKutmWH098F1qSBLc_m-y_EbeZPR9toqlCqmD6wUAmzQbT4grGzjKzJTpVzELOAScR/exec", {
+  fetch("https://script.google.com/macros/s/AKfycbyx1x9Ai-b5KWNy6fSUrqtUWfs5bgY1hpcRcB0W4zEcN9Y8lWtwmrvj2akUXgCDp3bI/exec", {
     method: "POST",
     body: JSON.stringify(data)
   })
   .then(res => res.json())
   .then(response => {
     alert("Pesan berhasil dikirim!");
+    console.log(data);
     document.getElementById("contactForm").reset();
   })
   .catch(error => {
